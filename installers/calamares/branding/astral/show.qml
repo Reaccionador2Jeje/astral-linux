@@ -1,10 +1,13 @@
 import QtQuick 2.0
-import Calamares 3.2
 
 Rectangle {
     width: 640
     height: 420
     color: "#111827"
+
+    function onActivate() {}
+    function onLeave() {}
+
     Text {
         anchors.centerIn: parent
         text: "ASTRAL Linux"
