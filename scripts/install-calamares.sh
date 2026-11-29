@@ -8,9 +8,14 @@ fi
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 CAL="$ROOT/installers/calamares"
-for file in "$CAL/settings.conf" "$CAL/branding/astral/branding.desc" "$CAL/modules/partition.conf" "$CAL/modules/users.conf" "$CAL/modules/bootloader.conf" "$CAL/modules/unpackfs.conf"; do
-  [ -s "$file" ] || { echo "Missing Calamares asset: $file" >&2; exit 1; }
-done
+[ -s "$CAL/branding/astral/branding.desc" ] || {
+  echo "Missing ASTRAL Calamares branding." >&2
+  exit 1
+}
+[ -s "$CAL/branding/astral/show.qml" ] || {
+  echo "Missing ASTRAL Calamares welcome screen." >&2
+  exit 1
+}
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
@@ -20,12 +25,15 @@ command -v calamares >/dev/null 2>&1 || {
   echo "Calamares package did not provide the calamares executable." >&2
   exit 1
 }
-install -d /etc/calamares/modules /usr/share/calamares/branding/astral /usr/share/applications /usr/local/bin
-install -m 0644 "$CAL/settings.conf" /etc/calamares/settings.conf
-cp -R "$CAL/modules/." /etc/calamares/modules/
+command -v eggs >/dev/null 2>&1 || {
+  echo "Penguins' Eggs must be installed before configuring the installer." >&2
+  exit 1
+}
+
+install -d /usr/share/calamares/branding/astral /usr/share/applications /usr/local/bin
 cp -R "$CAL/branding/astral/." /usr/share/calamares/branding/astral/
 install -m 0755 "$ROOT/scripts/astral-installer-gui.sh" /usr/local/bin/astral-installer-gui
 install -m 0644 "$CAL/astral-installer.desktop" /usr/share/applications/astral-installer.desktop
 
-echo "ASTRAL Calamares configuration installed."
-echo "Launch 'Install ASTRAL Linux' from the live desktop. Test only in a VM with a disposable disk."
+echo "ASTRAL Calamares launcher and branding installed."
+echo "Penguins' Eggs will generate the live-media-specific installer configuration at launch."
