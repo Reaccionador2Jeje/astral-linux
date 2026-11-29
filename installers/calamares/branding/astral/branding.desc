@@ -1,13 +1,32 @@
 ---
-componentName: ASTRAL Linux
-welcomeStyle: image
+# Penguins' Eggs selects the branding component by the directory name "eggs".
+componentName: eggs
+
+welcomeStyleCalamares: false
 welcomeExpandingLogo: true
-windowExpanding: true
-productName: ASTRAL Linux
-shortProductName: ASTRAL
-version: "1.0"
-shortVersion: "1.0"
-productUrl: https://github.com/Reaccionador2Jeje/astral-linux
-supportUrl: https://github.com/Reaccionador2Jeje/astral-linux/issues
-knownIssuesUrl: https://github.com/Reaccionador2Jeje/astral-linux/issues
-languages: ["en", "es"]
+windowExpanding: normal
+windowSize: 960px,620px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+  productName: "ASTRAL Linux"
+  shortProductName: "ASTRAL"
+  version: "1.0"
+  shortVersion: "1.0"
+  versionedName: "ASTRAL Linux"
+  shortVersionedName: "ASTRAL"
+  bootloaderEntryName: "ASTRAL Linux"
+  productUrl: "https://github.com/Reaccionador2Jeje/astral-linux"
+  supportUrl: "https://github.com/Reaccionador2Jeje/astral-linux/issues"
+  knownIssuesUrl: "https://github.com/Reaccionador2Jeje/astral-linux/issues"
+
+style:
+  SidebarBackground: "#111827"
+  SidebarText: "#e5e7eb"
+  SidebarTextCurrent: "#111827"
+  SidebarBackgroundCurrent: "#38bdf8"
+
+slideshow: "show.qml"
+slideshowAPI: 2
