@@ -1,6 +1,6 @@
 # ASTRAL installers
 
-These scripts install the first ASTRAL desktop session on an existing Ubuntu amd64 installation. The separate experimental Live ISO pipeline is under `installers/iso/` and uses Penguins' Eggs on a dedicated disposable Ubuntu 24.04 amd64 VM.
+These scripts install all eleven selectable ASTRAL desktop personalities on an existing Ubuntu amd64 installation. The separate experimental Live ISO pipeline is under `installers/iso/` and uses Penguins' Eggs on a dedicated disposable Ubuntu 24.04 amd64 VM.
 
 ## Quick start
 
@@ -17,7 +17,7 @@ sudo sh installers/install-classic.sh
 sudo sh installers/install-modern.sh
 ```
 
-PIXEL is the only installable session in this milestone. The other ten personalities are documented designs and sound themes, not yet complete desktop sessions.
+All eleven personalities are selectable from the display manager. They currently share the lightweight Openbox foundation and application set, while using individual panel palettes, wallpapers, and startup sound cues. Advanced personality-specific workflows are still in development.
 
 ## Requirements and behavior
 
@@ -26,7 +26,7 @@ PIXEL is the only installable session in this milestone. The other ten personali
 - Internet connection to install Ubuntu packages.
 - Classic is intended for lower-resource compatible PCs; Modern is intended for newer PCs.
 - RAM recommendations are advisory only; the installer warns rather than blocking.
-- The installer delegates desktop setup to `scripts/install-pixel.sh`.
+- The installer delegates base desktop setup to `scripts/install-pixel.sh`, which then runs `scripts/install-astral-desktops.sh` to register all sessions.
 - It does not format disks, edit partitions, install a bootloader, or overwrite the existing operating system.
 
 The experimental Legacy target for 32-bit 486/Pentium hardware is not supported by this installer.
