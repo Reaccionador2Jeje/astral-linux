@@ -42,7 +42,7 @@ Classic PC targets include legacy BIOS/MBR, VGA-compatible graphics, IDE/PATA st
 
 ## Project status
 
-Early development. The Classic/Modern system installers are available for existing Ubuntu amd64 installations and provide all eleven selectable desktop personalities. An experimental Calamares package/configuration is included in the ISO build, but its end-to-end installation flow is not yet validated. The ISO pipeline is defined in `.github/workflows/iso-build.yml` and requires a dedicated self-hosted runner labelled `astral-eggs-vm`; no ISO should be advertised until a build artifact passes boot and installation tests. Legacy 32-bit support is separate research.
+Early development. The Classic/Modern system installers are available for existing Ubuntu amd64 installations and provide all eleven selectable desktop personalities. The ISO build now includes Calamares 3.3.5, PolicyKit, ASTRAL branding, and a live installer launcher backed by Penguins' Eggs runtime configuration; end-to-end disk installation still needs VM validation. The ISO pipeline is defined in `.github/workflows/iso-build.yml` and requires a dedicated self-hosted runner labelled `astral-eggs-vm`; no ISO should be advertised until a build artifact passes boot and installation tests. Legacy 32-bit support is separate research.
 
 See [installers](installers/README.md), [desktop personalities](desktop/README.md), [hardware compatibility](docs/hardware-compatibility.md), and [building](docs/building.md).
 
