@@ -57,7 +57,7 @@ These checks prevent accidental remastering inside Docker or on an ordinary pers
 - The initial target is amd64 only; this ISO does not support 486/Pentium 32-bit processors.
 - All eleven personalities are selectable in the display manager, sharing the Openbox base with distinct panels, wallpapers, and startup cues.
 - Personality-specific application layouts and launchers remain in development.
-- Calamares 3.3.5 and PolicyKit are installed in the image. The live launcher calls `eggs sysinstall calamares`, allowing Penguins' Eggs to generate configuration for the actual live SquashFS and firmware mode. ASTRAL branding is installed separately.
+- Calamares 3.3.5 and PolicyKit are installed in the image. The live launcher calls `eggs sysinstall calamares`; Eggs generates configuration for the actual live SquashFS and firmware mode. ASTRAL branding is overlaid at `/etc/penguins-eggs.d/branding/calamares/branding` using the `componentName: eggs` contract.
 - Calamares disk installation is still experimental until a full install/reboot test passes in a disposable VM.
 - A successful ISO build does not prove that the image boots or installs correctly.
 
