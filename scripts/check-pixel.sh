@@ -42,6 +42,7 @@ print("ASTRAL sound themes: valid (11 styles, 9 events each)")
 PY
 fi
 sh -n "$ROOT/scripts/install-pixel.sh"
+sh "$ROOT/scripts/check-calamares.sh"
 sh -n "$ROOT/scripts/play-style-sound.sh"
 sh -n "$ROOT/scripts/astral-power.sh"
 echo "ASTRAL PIXEL assets: OK"
