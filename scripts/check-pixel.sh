@@ -8,6 +8,11 @@ done
 test -s "$ROOT/desktop/sounds/generate-sounds.py"
 test -s "$ROOT/scripts/play-style-sound.sh"
 test -s "$ROOT/scripts/astral-power.sh"
+test -s "$ROOT/scripts/astral-session.sh"
+test -s "$ROOT/scripts/install-astral-desktops.sh"
+sh -n "$ROOT/scripts/astral-session.sh"
+sh -n "$ROOT/scripts/install-astral-desktops.sh"
+grep -q "Installed all 11 ASTRAL desktop sessions" "$ROOT/scripts/install-astral-desktops.sh"
 
 if command -v python3 >/dev/null 2>&1; then
   python3 - "$PIXEL/openbox/rc.xml" "$PIXEL/openbox/menu.xml" <<'PY'
