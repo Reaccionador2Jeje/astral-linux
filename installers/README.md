@@ -35,4 +35,4 @@ The experimental Legacy target for 32-bit 486/Pentium hardware is not supported 
 
 The repository now includes `installers/iso/build-iso.sh` and `.github/workflows/iso-build.yml`. The workflow runs only on a dedicated self-hosted runner labelled `astral-eggs-vm`; it must be a disposable Ubuntu 24.04 amd64 VM with a normal non-OverlayFS root filesystem. See [the ISO build guide](iso/README.md) for provisioning, safety requirements, build steps, and validation gates.
 
-The pipeline is configured, not yet certified. A successful build and checksum do not prove BIOS/UEFI boot or a working disk-install flow. Do not publish an ISO as stable until the documented Limbo/QEMU and installation tests pass.
+The live image includes Calamares and an ASTRAL-branded launcher that invokes `eggs sysinstall calamares`; Eggs generates live-media-specific settings at runtime. The pipeline is configured, not yet certified. A successful build and checksum do not prove BIOS/UEFI boot or a working disk-install flow. Do not publish an ISO as stable until the documented Limbo/QEMU and installation tests pass.
