@@ -71,6 +71,9 @@ dpkg -i $DEB_LIST || apt-get install -f -y
 command -v eggs >/dev/null 2>&1 || { echo "Penguins' Eggs did not install an eggs command." >&2; exit 1; }
 eggs version
 
+echo "[ASTRAL] Installing the Calamares live installer and ASTRAL branding..."
+sh "$ROOT/scripts/install-calamares.sh"
+
 echo "[ASTRAL] Preparing the live desktop..."
 install -d /etc/lightdm/lightdm.conf.d /usr/share/astral
 cat > /etc/lightdm/lightdm.conf.d/50-astral-pixel.conf <<'EOF'
