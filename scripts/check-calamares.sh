@@ -9,7 +9,10 @@ for file in install-calamares.sh astral-installer-gui.sh; do
   test -s "$ROOT/scripts/$file"
   sh -n "$ROOT/scripts/$file"
 done
+grep -q '^componentName: eggs$' "$CAL/branding/astral/branding.desc"
+grep -q '^strings:$' "$CAL/branding/astral/branding.desc"
+grep -q '^slideshow: "show.qml"$' "$CAL/branding/astral/branding.desc"
 grep -q 'eggs sysinstall calamares' "$ROOT/scripts/astral-installer-gui.sh"
+grep -q '/etc/penguins-eggs.d/branding/calamares/branding' "$ROOT/scripts/install-calamares.sh"
 grep -q 'calamares policykit-1' "$ROOT/scripts/install-calamares.sh"
-grep -q 'branding/astral' "$ROOT/scripts/install-calamares.sh"
 echo "ASTRAL Calamares integration assets: OK"
