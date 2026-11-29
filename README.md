@@ -26,7 +26,7 @@ All names, sound cues, themes, and artwork are original ASTRAL designs.
 - **Modern** — intended for newer Ubuntu amd64 PCs.
 - **Legacy** — experimental research for 486, early Pentium, non-PAE and other unsupported hardware; not currently installable.
 
-The repository includes command-line installers for Classic and Modern. They install the PIXEL desktop onto an existing Ubuntu amd64 installation. They do not partition disks, replace the existing OS, or create bootable media.
+The repository includes command-line installers for an existing Ubuntu amd64 installation and an experimental Live ISO pipeline using Penguins' Eggs on a dedicated disposable Ubuntu 24.04 amd64 VM. The ISO workflow is configured, but the image still requires a successful build and boot/install testing before it can be considered usable.
 
 ```sh
 sudo sh installers/astral-installer.sh
@@ -42,7 +42,7 @@ Classic PC targets include legacy BIOS/MBR, VGA-compatible graphics, IDE/PATA st
 
 ## Project status
 
-Early development. The Classic/Modern system installers are available for existing Ubuntu amd64 installations. Initial Calamares configuration and ASTRAL branding have been added for the future graphical installer, but they are scaffolding only. A bootable ASTRAL ISO with a tested graphical disk installer is **not yet available**. Legacy 32-bit support is separate research.
+Early development. The Classic/Modern system installers are available for existing Ubuntu amd64 installations. An experimental Calamares package/configuration is included in the ISO build, but its end-to-end installation flow is not yet validated. The ISO pipeline is defined in `.github/workflows/iso-build.yml` and requires a dedicated self-hosted runner labelled `astral-eggs-vm`; no ISO should be advertised until a build artifact passes boot and installation tests. Legacy 32-bit support is separate research.
 
 See [installers](installers/README.md), [desktop personalities](desktop/README.md), [hardware compatibility](docs/hardware-compatibility.md), and [building](docs/building.md).
 
