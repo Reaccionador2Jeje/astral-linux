@@ -34,7 +34,7 @@ sudo sh installers/install-classic.sh
 sudo sh installers/install-modern.sh
 ```
 
-Only PIXEL is currently an installable desktop session. The other ten personalities have design specifications and sound palettes, but their complete sessions are still in development.
+All eleven personalities now install as selectable Openbox sessions with distinct panel palettes, generated wallpapers, and startup/shutdown sound profiles. Their deeper workflow-specific launchers and layouts are still being expanded.
 
 ## Hardware goals
 
@@ -42,7 +42,7 @@ Classic PC targets include legacy BIOS/MBR, VGA-compatible graphics, IDE/PATA st
 
 ## Project status
 
-Early development. The Classic/Modern system installers are available for existing Ubuntu amd64 installations. An experimental Calamares package/configuration is included in the ISO build, but its end-to-end installation flow is not yet validated. The ISO pipeline is defined in `.github/workflows/iso-build.yml` and requires a dedicated self-hosted runner labelled `astral-eggs-vm`; no ISO should be advertised until a build artifact passes boot and installation tests. Legacy 32-bit support is separate research.
+Early development. The Classic/Modern system installers are available for existing Ubuntu amd64 installations and provide all eleven selectable desktop personalities. An experimental Calamares package/configuration is included in the ISO build, but its end-to-end installation flow is not yet validated. The ISO pipeline is defined in `.github/workflows/iso-build.yml` and requires a dedicated self-hosted runner labelled `astral-eggs-vm`; no ISO should be advertised until a build artifact passes boot and installation tests. Legacy 32-bit support is separate research.
 
 See [installers](installers/README.md), [desktop personalities](desktop/README.md), [hardware compatibility](docs/hardware-compatibility.md), and [building](docs/building.md).
 
