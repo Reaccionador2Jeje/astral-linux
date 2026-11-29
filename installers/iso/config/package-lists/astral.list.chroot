@@ -20,3 +20,4 @@ calamares
 grub-pc-bin
 grub-efi-amd64-bin
 shim-signed
+policykit-1
