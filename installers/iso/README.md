@@ -31,7 +31,7 @@ Do not register a personal workstation, shared server, or machine containing dat
 
 Open **Actions → ASTRAL ISO build → Run workflow**. The workflow runs only on the dedicated VM runner. It does not fall back to GitHub-hosted containers.
 
-The script installs the ASTRAL packages and PIXEL session, downloads the official Penguins' Eggs Debian release archive, checks its published SHA-256 digest, then runs:
+The script installs the ASTRAL packages and all eleven selectable desktop sessions, downloads the official Penguins' Eggs Debian release archive, checks its published SHA-256 digest, then runs:
 
 ```sh
 eggs tools repo add
@@ -55,8 +55,8 @@ These checks prevent accidental remastering inside Docker or on an ordinary pers
 ## Current scope and release gate
 
 - The initial target is amd64 only; this ISO does not support 486/Pentium 32-bit processors.
-- PIXEL is the first desktop session installed in this image.
-- The other ten ASTRAL personalities are not yet complete desktop sessions.
+- All eleven personalities are selectable in the display manager, sharing the Openbox base with distinct panels, wallpapers, and startup cues.
+- Personality-specific application layouts and launchers remain in development.
 - Calamares is included as a package, but its configuration and end-to-end installation flow remain experimental.
 - A successful ISO build does not prove that the image boots or installs correctly.
 
@@ -66,7 +66,7 @@ Before calling the ISO stable:
 - ISO filesystem and El Torito boot catalog validated.
 - BIOS boot tested in Limbo/QEMU.
 - UEFI boot tested separately.
-- Live PIXEL session reaches the desktop.
+- Each of the eleven ASTRAL sessions can be selected and reaches the desktop.
 - Installer starts and installs to a disposable virtual disk.
 - Installed system reboots into PIXEL.
 
