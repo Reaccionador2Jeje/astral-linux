@@ -1,6 +1,6 @@
 # ASTRAL installers
 
-These scripts install the first ASTRAL desktop session on an existing Ubuntu amd64 installation. They do **not** partition disks, replace Ubuntu, or create a bootable installer ISO.
+These scripts install the first ASTRAL desktop session on an existing Ubuntu amd64 installation. The separate experimental Live ISO pipeline is under `installers/iso/` and uses Penguins' Eggs on a dedicated disposable Ubuntu 24.04 amd64 VM.
 
 ## Quick start
 
@@ -31,6 +31,8 @@ PIXEL is the only installable session in this milestone. The other ten personali
 
 The experimental Legacy target for 32-bit 486/Pentium hardware is not supported by this installer.
 
-## ISO installer milestone
+## Experimental Live ISO pipeline
 
-A separate live-ISO build and graphical disk installer will be developed and tested before any bootable ISO is advertised.
+The repository now includes `installers/iso/build-iso.sh` and `.github/workflows/iso-build.yml`. The workflow runs only on a dedicated self-hosted runner labelled `astral-eggs-vm`; it must be a disposable Ubuntu 24.04 amd64 VM with a normal non-OverlayFS root filesystem. See [the ISO build guide](iso/README.md) for provisioning, safety requirements, build steps, and validation gates.
+
+The pipeline is configured, not yet certified. A successful build and checksum do not prove BIOS/UEFI boot or a working disk-install flow. Do not publish an ISO as stable until the documented Limbo/QEMU and installation tests pass.
