@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install ASTRAL Linux
+GenericName=System Installer
+Comment=Install ASTRAL Linux to a computer
+Exec=/usr/local/bin/astral-installer-gui
+Icon=calamares
+Terminal=false
+Categories=System;
+StartupNotify=true
