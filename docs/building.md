@@ -1,6 +1,6 @@
 # Building and installing ASTRAL Linux
 
-ASTRAL has two separate deliverables: installers that configure an existing Ubuntu installation, and a future bootable ISO that can install ASTRAL onto a PC. The first is implemented; the ISO pipeline is not yet implemented.
+ASTRAL has two deliverables: installers that configure an existing Ubuntu installation, and an experimental bootable Live ISO pipeline. The ISO pipeline uses Penguins' Eggs on a dedicated disposable Ubuntu 24.04 amd64 VM; it is configured but still needs a successful build and boot/install validation.
 
 ## Development requirements
 
@@ -51,12 +51,14 @@ scripts/play-style-sound.sh NOVA message-new-instant
 
 All eleven sound profiles are generated locally. See [sound themes](../desktop/sounds/README.md).
 
-## Bootable ISO milestone — not yet available
+## Experimental bootable ISO pipeline
 
-1. Select and pin a supported Ubuntu base.
-2. Build a live filesystem containing PIXEL and the installer.
-3. Generate BIOS and UEFI boot media where supported by the selected base.
-4. Test installation in virtual machines and on representative physical PCs.
-5. Publish ISO images, build logs, and checksums only after successful tests.
+The first target is Ubuntu 24.04 Noble amd64. The repository provides:
 
-Do not treat the current system installers as a bootable ISO installer.
+- `installers/iso/build-iso.sh` — prepares the ASTRAL Classic/PIXEL system and runs `eggs remaster`.
+- `installers/iso/config/package-lists/astral.list.chroot` — live-system package set.
+- `.github/workflows/iso-build.yml` — manual workflow restricted to a dedicated self-hosted runner labelled `astral-eggs-vm`.
+
+The builder must be a disposable Ubuntu 24.04 amd64 VM with a non-OverlayFS root, the `/etc/astral-ephemeral-builder` marker, and sufficient resources. Never run this remaster process on a personal workstation or a container. Read [the ISO build guide](../installers/iso/README.md) before provisioning the runner.
+
+The pipeline is not certified until the artifact passes ISO/El Torito and checksum validation, BIOS boot in Limbo/QEMU, separate UEFI boot testing, a live PIXEL login, and a complete install to a disposable virtual disk followed by a successful reboot. Do not describe an untested artifact as a stable installer.
