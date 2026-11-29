@@ -13,7 +13,7 @@ CAL="$ROOT/installers/calamares"
   exit 1
 }
 [ -s "$CAL/branding/astral/show.qml" ] || {
-  echo "Missing ASTRAL Calamares welcome screen." >&2
+  echo "Missing ASTRAL Calamares slideshow." >&2
   exit 1
 }
 
@@ -30,10 +30,13 @@ command -v eggs >/dev/null 2>&1 || {
   exit 1
 }
 
-install -d /usr/share/calamares/branding/astral /usr/share/applications /usr/local/bin
-cp -R "$CAL/branding/astral/." /usr/share/calamares/branding/astral/
+# Eggs overlays this directory onto its generated branding/eggs component.
+# Keep componentName: eggs so its generated settings.conf can load the overlay.
+BRANDING_DIR=/etc/penguins-eggs.d/branding/calamares/branding
+install -d "$BRANDING_DIR" /usr/share/applications /usr/local/bin
+cp -R "$CAL/branding/astral/." "$BRANDING_DIR/"
 install -m 0755 "$ROOT/scripts/astral-installer-gui.sh" /usr/local/bin/astral-installer-gui
 install -m 0644 "$CAL/astral-installer.desktop" /usr/share/applications/astral-installer.desktop
 
-echo "ASTRAL Calamares launcher and branding installed."
+echo "ASTRAL Calamares branding overlay and launcher installed."
 echo "Penguins' Eggs will generate the live-media-specific installer configuration at launch."
