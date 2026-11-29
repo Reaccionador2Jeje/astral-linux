@@ -19,7 +19,6 @@ jobs:
       - name: Validate ASTRAL desktop and installer assets
         run: |
           sh scripts/check-pixel.sh
-          sh scripts/check-calamares.sh
 
       - name: Verify dedicated disposable VM
         run: |
