@@ -31,8 +31,6 @@ install -m 0644 "$PIXEL/tint2/tint2rc" /etc/skel/.config/tint2/tint2rc
 install -m 0644 "$PIXEL/autostart" /etc/skel/.config/openbox/autostart
 install -m 0755 "$ROOT/scripts/play-style-sound.sh" /usr/local/bin/astral-play-style-sound
 install -m 0755 "$ROOT/scripts/astral-power.sh" /usr/local/bin/astral-power.sh
-install -d /usr/share/xsessions
-install -m 0644 "$PIXEL/astral-pixel.desktop" /usr/share/xsessions/astral-pixel.desktop
 
 TARGET_USER=${SUDO_USER:-}
 if [ -n "$TARGET_USER" ] && [ "$TARGET_USER" != root ]; then
@@ -46,5 +44,6 @@ if [ -n "$TARGET_USER" ] && [ "$TARGET_USER" != root ]; then
   fi
 fi
 
-echo "ASTRAL PIXEL installed with startup/shutdown sound actions for all styles."
-echo "Select 'ASTRAL PIXEL' at the login screen."
+sh "$ROOT/scripts/install-astral-desktops.sh"
+echo "ASTRAL desktop personalities installed with individual sessions, panels, wallpapers, and sound cues."
+echo "Choose any ASTRAL personality at the login screen."
