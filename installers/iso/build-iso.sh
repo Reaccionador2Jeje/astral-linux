@@ -59,7 +59,7 @@ lb config \
   --distribution "$CODENAME" \
   --architectures "$ARCH" \
   --binary-images iso-hybrid \
-  --bootloader grub \
+  --bootloader syslinux \
   --bootstrap debootstrap \
   --initramfs casper \
   --archive-areas "main universe restricted multiverse" \
