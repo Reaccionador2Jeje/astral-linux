@@ -128,12 +128,15 @@ mkdir -p "$OUT_DIR"
 rm -f "$OUT_DIR/astral-classic-amd64.iso" "$OUT_DIR/astral-classic-amd64.iso.sha256"
 
 echo "[ASTRAL] Creating the Live ISO with Penguins' Eggs on the VM host..."
+find "$OUT_DIR" -maxdepth 1 -type f -name '*.iso' -printf '%f\n' | sort > "$EGGS_TMP/before-isos.txt"
 cd /
 eggs tools repo add
 eggs remaster
 
-ISO=$(find "$OUT_DIR" -maxdepth 1 -type f -name '*.iso' ! -name 'astral-classic-amd64.iso' -print -quit)
-[ -n "$ISO" ] || {
+find "$OUT_DIR" -maxdepth 1 -type f -name '*.iso' -printf '%f\n' | sort > "$EGGS_TMP/after-isos.txt"
+NEW_ISO=$(comm -13 "$EGGS_TMP/before-isos.txt" "$EGGS_TMP/after-isos.txt" | head -n 1)
+ISO="$OUT_DIR/$NEW_ISO"
+[ -n "$NEW_ISO" ] && [ -s "$ISO" ] || {
   echo "Penguins' Eggs completed without an ISO in $OUT_DIR." >&2
   find /home/eggs /var/lib -maxdepth 3 -type f -name '*.iso' -print 2>/dev/null >&2 || true
   exit 1
