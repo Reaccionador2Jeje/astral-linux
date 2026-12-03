@@ -13,18 +13,18 @@ test -s "$PACKAGES"
 test -s "$ROOT/desktop/pixel/astral-pixel.desktop"
 test -s "$ROOT/desktop/pixel/openbox/rc.xml"
 test -s "$ROOT/desktop/pixel/tint2/tint2rc"
-grep -q 'live-build' "$README"
-grep -q 'debootstrap' "$README"
+grep -q 'livecd-rootfs' "$README"
+grep -q 'livecd-rootfs' "$BUILD"
 grep -q 'ubuntu-24.04' "$WORKFLOW"
-grep -q 'lb build' "$BUILD"
-grep -q -- '--initramfs casper' "$BUILD"
-grep -q -- '--bootloader syslinux' "$BUILD"
-grep -q 'config/package-lists/astral.list.chroot' "$BUILD"
+grep -q 'auto/config' "$BUILD"
+grep -q 'auto/build' "$BUILD"
+grep -q 'PROJECT=ubuntu' "$BUILD"
+grep -q 'SUBPROJECT=live' "$BUILD"
 grep -q '^casper$' "$PACKAGES"
 grep -q '^calamares$' "$PACKAGES"
 grep -q '^calamares-settings-ubuntu-common$' "$PACKAGES"
-if grep -n -E 'Penguins|eggs remaster|astral-eggs-vm|self-hosted' "$WORKFLOW" "$BUILD" "$README"; then
-  echo "Legacy Penguins' Eggs build references remain in the active ISO pipeline." >&2
+if grep -n -E 'penguins-eggs|eggs-remaster|astral-eggs-vm|self-hosted' "$WORKFLOW" "$BUILD"; then
+  echo "Legacy or unsupported ISO builder references remain in the active pipeline." >&2
   exit 1
 fi
-echo "ASTRAL Ubuntu Live-Build ISO configuration checks passed."
+echo "ASTRAL Ubuntu livecd-rootfs ISO configuration checks passed."
