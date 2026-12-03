@@ -5,7 +5,6 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 OUT_DIR=${ASTRAL_OUT_DIR:-"$ROOT/dist"}
 ARCH=${ASTRAL_ARCH:-amd64}
 CODENAME=${ASTRAL_UBUNTU_CODENAME:-noble}
-BUILD_DIR="$ROOT"
 CONFIG_DIR="$ROOT/config"
 
 if [[ "$(id -u)" -ne 0 ]]; then
@@ -45,6 +44,9 @@ command -v debootstrap >/dev/null
 command -v mksquashfs >/dev/null
 command -v xorriso >/dev/null
 
+echo "[ASTRAL] Cleaning any previous generated Live-Build tree..."
+lb clean --purge || true
+
 echo "[ASTRAL] Preparing the Live-Build configuration..."
 mkdir -p "$CONFIG_DIR/package-lists" "$CONFIG_DIR/includes.chroot/tmp/astral-build" "$CONFIG_DIR/hooks/live"
 cp "$ROOT/installers/iso/config/package-lists/astral.list.chroot" "$CONFIG_DIR/package-lists/astral.list.chroot"
@@ -53,8 +55,6 @@ mkdir -p "$CONFIG_DIR/includes.chroot/tmp/astral-build"
 cp -a "$ROOT/desktop" "$ROOT/scripts" "$ROOT/installers/calamares" "$CONFIG_DIR/includes.chroot/tmp/astral-build/"
 install -m 0755 "$ROOT/installers/iso/config/hooks/0100-astral-setup.hook.chroot" "$CONFIG_DIR/hooks/live/0100-astral-setup.hook.chroot"
 
-# Start from a clean generated tree; keep the tracked config/ directory.
-lb clean --purge || true
 lb config \
   --distribution "$CODENAME" \
   --architectures "$ARCH" \
@@ -67,7 +67,6 @@ lb config \
   --apt-secure true \
   --checksums sha256 \
   --bootappend-live "boot=casper quiet splash noeject" \
-  --memtest none
 
 echo "[ASTRAL] Building Ubuntu 24.04 Live filesystem and hybrid ISO..."
 lb build
