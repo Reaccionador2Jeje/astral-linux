@@ -2,62 +2,59 @@ name: ASTRAL ISO build
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/iso-build.yml"
+      - "installers/iso/**"
+      - "installers/calamares/**"
+      - "desktop/**"
+      - "scripts/**"
 
 permissions:
   contents: read
 
-# Penguins' Eggs remasters the running OS and needs real kernel mounts.
-# This job must run only on a dedicated, disposable Ubuntu VM runner.
 jobs:
   build-classic-iso:
-    runs-on: [self-hosted, linux, x64, astral-eggs-vm]
+    runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate ASTRAL desktop and installer assets
+      - name: Free runner disk space
+        run: |
+          set -eu
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/powershell /usr/share/swift
+          df -h /
+
+      - name: Validate ASTRAL assets
         run: |
           sh scripts/check-pixel.sh
+          sh scripts/check-iso-build.sh
 
-      - name: Verify dedicated disposable VM
-        run: |
-          set -eu
-          test -f /etc/astral-ephemeral-builder || {
-            echo "::error::This runner is not marked as a disposable ASTRAL ISO VM."
-            exit 1
-          }
-          test "$( . /etc/os-release; printf '%s' "${ID:-}" )" = ubuntu
-          test "$( . /etc/os-release; printf '%s' "${VERSION_ID:-}" )" = 24.04
-          test "$(uname -m)" = x86_64
-          test "$(findmnt -n -o FSTYPE /)" != overlay
-          command -v sudo >/dev/null
-          sudo -n true
-
-      - name: Build ASTRAL Classic with Penguins' Eggs
+      - name: Build ASTRAL Classic Live ISO with Ubuntu Live-Build
+        env:
+          ASTRAL_OUT_DIR: ${{ github.workspace }}/dist
         run: |
           sudo --preserve-env=ASTRAL_OUT_DIR bash installers/iso/build-iso.sh
-        env:
-          ASTRAL_OUT_DIR: /home/eggs
 
-      - name: Validate ISO boot catalog
+      - name: Validate ISO and boot catalog
         run: |
           set -eu
-          test -s /home/eggs/astral-classic-amd64.iso
-          test -s /home/eggs/astral-classic-amd64.iso.sha256
-          command -v xorriso
-          file /home/eggs/astral-classic-amd64.iso
-          xorriso -indev /home/eggs/astral-classic-amd64.iso -report_el_torito plain
-          cd /home/eggs
-          sha256sum -c astral-classic-amd64.iso.sha256
-          mkdir -p "$GITHUB_WORKSPACE/dist"
-          cp astral-classic-amd64.iso astral-classic-amd64.iso.sha256 "$GITHUB_WORKSPACE/dist/"
+          ISO=dist/astral-classic-amd64.iso
+          test -s "$ISO"
+          test -s "$ISO.sha256"
+          file "$ISO"
+          xorriso -indev "$ISO" -report_el_torito plain | tee dist/boot-catalog.txt
+          (cd dist && sha256sum -c astral-classic-amd64.iso.sha256)
 
-      - name: Upload ISO artifact
+      - name: Upload ASTRAL ISO artifact
         uses: actions/upload-artifact@v4
         with:
           name: astral-classic-amd64-iso
           path: |
             dist/astral-classic-amd64.iso
             dist/astral-classic-amd64.iso.sha256
+            dist/boot-catalog.txt
           if-no-files-found: error
+          retention-days: 14
