@@ -66,12 +66,12 @@ lb config \
   --apt-recommends false \
   --apt-secure true \
   --checksums sha256 \
-  --bootappend-live "boot=casper quiet splash noeject" \
+  --bootappend-live "boot=casper quiet splash noeject"
 
 echo "[ASTRAL] Building Ubuntu 24.04 Live filesystem and hybrid ISO..."
 lb build
 
-ISO_SOURCE=$(find "$ROOT" -maxdepth 2 -type f -name '*.iso' -size +100M -print -quit)
+ISO_SOURCE=$(find "$ROOT/binary" -maxdepth 1 -type f -name '*.iso' -size +100M -print -quit)
 [[ -n "$ISO_SOURCE" && -s "$ISO_SOURCE" ]] || {
   echo "Live-Build finished without producing an ISO in $ROOT." >&2
   find "$ROOT" -maxdepth 3 -type f -name '*.iso' -print >&2 || true
@@ -79,6 +79,7 @@ ISO_SOURCE=$(find "$ROOT" -maxdepth 2 -type f -name '*.iso' -size +100M -print -
 }
 
 mkdir -p "$OUT_DIR"
+rm -f "$OUT_DIR/astral-classic-amd64.iso" "$OUT_DIR/astral-classic-amd64.iso.sha256"
 install -m 0644 "$ISO_SOURCE" "$OUT_DIR/astral-classic-amd64.iso"
 (
   cd "$OUT_DIR"
