@@ -46,8 +46,8 @@ command -v mksquashfs >/dev/null
 command -v xorriso >/dev/null
 
 echo "[ASTRAL] Preparing the Live-Build configuration..."
-mkdir -p "$CONFIG_DIR/includes.chroot/tmp/astral-build"
-mkdir -p "$CONFIG_DIR/hooks/live"
+mkdir -p "$CONFIG_DIR/package-lists" "$CONFIG_DIR/includes.chroot/tmp/astral-build" "$CONFIG_DIR/hooks/live"
+cp "$ROOT/installers/iso/config/package-lists/astral.list.chroot" "$CONFIG_DIR/package-lists/astral.list.chroot"
 rm -rf "$CONFIG_DIR/includes.chroot/tmp/astral-build"
 mkdir -p "$CONFIG_DIR/includes.chroot/tmp/astral-build"
 cp -a "$ROOT/desktop" "$ROOT/scripts" "$ROOT/installers/calamares" "$CONFIG_DIR/includes.chroot/tmp/astral-build/"
