@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+SOURCE=/tmp/astral-build
+[ -d "$SOURCE/desktop/pixel" ] || {
+  echo "ASTRAL source assets were not staged into the live chroot." >&2
+  exit 1
+}
+
+echo "[ASTRAL] Installing desktop personalities..."
+sh "$SOURCE/scripts/install-pixel.sh"
+
+echo "[ASTRAL] Installing Calamares and ASTRAL branding..."
+sh "$SOURCE/scripts/install-calamares.sh"
+
+install -d /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/50-astral-pixel.conf <<'EOF'
+[Seat:*]
+greeter-session=lightdm-gtk-greeter
+user-session=astral-PIXEL
+EOF
+
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl enable lightdm.service
+  systemctl enable NetworkManager.service
+fi
+
+sed -i \
+  -e 's/^NAME=.*/NAME="ASTRAL Linux"/' \
+  -e 's/^PRETTY_NAME=.*/PRETTY_NAME="ASTRAL Linux Classic"/' \
+  /etc/os-release
+printf 'ASTRAL Linux Classic\n' > /etc/issue
+printf 'astral\n' > /etc/hostname
+
+rm -rf "$SOURCE"
+echo "[ASTRAL] Live chroot configuration complete."
