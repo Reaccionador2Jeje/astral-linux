@@ -5,10 +5,11 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 OUT_DIR=${ASTRAL_OUT_DIR:-"$ROOT/dist"}
 ARCH=${ASTRAL_ARCH:-amd64}
 CODENAME=${ASTRAL_UBUNTU_CODENAME:-noble}
-CONFIG_DIR="$ROOT/config"
+BUILD_DIR=${ASTRAL_BUILD_DIR:-"$ROOT/.build/astral-ubuntu-live"}
+AUTO_DIR=/usr/share/livecd-rootfs/live-build/auto
 
 if [[ "$(id -u)" -ne 0 ]]; then
-  echo "Run the Live-Build pipeline as root (the GitHub workflow uses sudo)." >&2
+  echo "Run the Ubuntu livecd-rootfs pipeline as root (the GitHub workflow uses sudo)." >&2
   exit 1
 fi
 [[ "$ARCH" == amd64 ]] || { echo "Only amd64 is currently supported." >&2; exit 2; }
@@ -24,57 +25,59 @@ fi
 }
 
 FREE_KB=$(df -Pk "$ROOT" | awk 'NR == 2 { print $4 }')
-[[ -n "$FREE_KB" && "$FREE_KB" -ge 15000000 ]] || {
-  echo "Live-Build needs at least 15 GB free disk space; found ${FREE_KB:-unknown} kB." >&2
+[[ -n "$FREE_KB" && "$FREE_KB" -ge 25000000 ]] || {
+  echo "Ubuntu livecd-rootfs needs at least 25 GB free disk space; found ${FREE_KB:-unknown} kB." >&2
   exit 2
 }
-command -v apt-get >/dev/null
+
 export DEBIAN_FRONTEND=noninteractive
 export NEEDRESTART_MODE=a
 
-echo "[ASTRAL] Installing Ubuntu Live-Build toolchain..."
+echo "[ASTRAL] Installing Canonical's Ubuntu live image build system..."
 apt-get update
 apt-get install -y --no-install-recommends \
-  live-build debootstrap squashfs-tools xorriso isolinux syslinux-common \
-  grub-pc-bin grub-efi-amd64-bin mtools dosfstools rsync \
-  ca-certificates
+  livecd-rootfs live-build debootstrap squashfs-tools xorriso \
+  grub-pc-bin grub-efi-amd64-bin isolinux syslinux-common \
+  mtools dosfstools rsync ca-certificates
 
-command -v lb >/dev/null
-command -v debootstrap >/dev/null
-command -v mksquashfs >/dev/null
-command -v xorriso >/dev/null
+for tool in "$AUTO_DIR/clean" "$AUTO_DIR/config" "$AUTO_DIR/build"; do
+  [[ -x "$tool" ]] || { echo "Missing executable from livecd-rootfs: $tool" >&2; exit 1; }
+done
 
-echo "[ASTRAL] Cleaning any previous generated Live-Build tree..."
-lb clean --purge || true
+echo "[ASTRAL] Preparing an isolated Ubuntu Noble live-build workspace..."
+rm -rf "$BUILD_DIR"
+mkdir -p "$BUILD_DIR"
+cd "$BUILD_DIR"
 
-echo "[ASTRAL] Preparing the Live-Build configuration..."
-mkdir -p "$CONFIG_DIR/package-lists" "$CONFIG_DIR/includes.chroot/tmp/astral-build" "$CONFIG_DIR/hooks/live"
-cp "$ROOT/installers/iso/config/package-lists/astral.list.chroot" "$CONFIG_DIR/package-lists/astral.list.chroot"
-rm -rf "$CONFIG_DIR/includes.chroot/tmp/astral-build"
-mkdir -p "$CONFIG_DIR/includes.chroot/tmp/astral-build"
-cp -a "$ROOT/desktop" "$ROOT/scripts" "$ROOT/installers/calamares" "$CONFIG_DIR/includes.chroot/tmp/astral-build/"
-install -m 0755 "$ROOT/installers/iso/config/hooks/0100-astral-setup.hook.chroot" "$CONFIG_DIR/hooks/live/0100-astral-setup.hook.chroot"
+mkdir -p config/package-lists config/includes.chroot/tmp/astral-build config/hooks/live
+cp "$ROOT/installers/iso/config/package-lists/astral.list.chroot" config/package-lists/astral.list.chroot
+cp -a "$ROOT/desktop" "$ROOT/scripts" "$ROOT/installers/calamares" config/includes.chroot/tmp/astral-build/
+install -m 0755 "$ROOT/installers/iso/config/hooks/0100-astral-setup.hook.chroot" config/hooks/live/0100-astral-setup.hook.chroot
 
-lb config \
-  --distribution "$CODENAME" \
-  --architectures "$ARCH" \
-  --binary-images iso-hybrid \
-  --bootloader syslinux \
-  --bootstrap debootstrap \
-  --initramfs casper \
-  --archive-areas "main universe restricted multiverse" \
-  --apt-recommends false \
-  --apt-secure true \
-  --checksums sha256 \
-  --bootappend-live "boot=casper quiet splash noeject"
+export ARCH PROJECT SUBPROJECT SUITE NOW BINARYFORMAT
+ARCH="$ARCH"
+PROJECT=ubuntu
+SUBPROJECT=live
+SUITE="$CODENAME"
+NOW="$(date -u +%Y%m%d)"
+BINARYFORMAT=iso-hybrid
 
-echo "[ASTRAL] Building Ubuntu 24.04 Live filesystem and hybrid ISO..."
-lb build
+echo "[ASTRAL] Configuring Canonical's Ubuntu live image pipeline..."
+"$AUTO_DIR/clean"
+"$AUTO_DIR/config"
+echo "[ASTRAL] Building the Ubuntu Noble live filesystem and hybrid ISO..."
+"$AUTO_DIR/build"
 
-ISO_SOURCE=$(find "$ROOT/binary" -maxdepth 1 -type f -name '*.iso' -size +100M -print -quit)
-[[ -n "$ISO_SOURCE" && -s "$ISO_SOURCE" ]] || {
-  echo "Live-Build finished without producing an ISO in $ROOT." >&2
-  find "$ROOT" -maxdepth 3 -type f -name '*.iso' -print >&2 || true
+ISO_SOURCE=""
+for candidate in "$BUILD_DIR/livecd.ubuntu.iso" "$BUILD_DIR/binary/livecd.ubuntu.iso" "$BUILD_DIR/binary"/*.iso "$BUILD_DIR"/*.iso; do
+  if [[ -f "$candidate" && -s "$candidate" ]]; then
+    ISO_SOURCE="$candidate"
+    break
+  fi
+done
+[[ -n "$ISO_SOURCE" ]] || {
+  echo "livecd-rootfs completed without producing an ISO in $BUILD_DIR." >&2
+  find "$BUILD_DIR" -maxdepth 4 -type f -name '*.iso' -print >&2 || true
   exit 1
 }
 
