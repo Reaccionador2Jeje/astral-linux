@@ -17,9 +17,8 @@ for file in "$PIXEL/openbox/rc.xml" "$PIXEL/openbox/menu.xml" "$PIXEL/tint2/tint
   fi
 done
 
-export DEBIAN_FRONTEND=noninteractive
-apt-get update
-apt-get install -y --no-install-recommends openbox tint2 pcmanfm lxterminal lxappearance feh fonts-dejavu-core python3 libcanberra-gtk3-module
+# Packages are installed by the Live-Build package list. This script only
+# installs ASTRAL assets into the target root filesystem.
 
 python3 "$SOUND_GENERATOR"
 
