@@ -21,8 +21,8 @@ user-session=astral-PIXEL
 EOF
 
 if command -v systemctl >/dev/null 2>&1; then
-  systemctl enable lightdm.service
-  systemctl enable NetworkManager.service
+  systemctl --root=/ enable lightdm.service
+  systemctl --root=/ enable NetworkManager.service
 fi
 
 sed -i \
