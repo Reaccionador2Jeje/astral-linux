@@ -7,6 +7,14 @@ EGGS_API=https://api.github.com/repos/pieroproietti/penguins-eggs/releases/lates
 EGGS_ASSET=penguins-eggs-debian.zip
 ARCH=${ASTRAL_ARCH:-amd64}
 CODENAME=${ASTRAL_UBUNTU_CODENAME:-noble}
+EGGS_TMP=
+
+cleanup() {
+  if [ -n "${EGGS_TMP:-}" ] && [ -d "$EGGS_TMP" ]; then
+    rm -rf "$EGGS_TMP"
+  fi
+}
+trap cleanup EXIT HUP INT TERM
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Run this build as root on the dedicated disposable VM." >&2
@@ -29,6 +37,24 @@ ROOT_FS=$(findmnt -n -o FSTYPE / 2>/dev/null || true)
 [ "${ID:-}" = ubuntu ] || { echo "Expected Ubuntu; found ${ID:-unknown}." >&2; exit 2; }
 case "${VERSION_ID:-}" in 24.04) ;; *) echo "Expected Ubuntu 24.04; found ${VERSION_ID:-unknown}." >&2; exit 2 ;; esac
 [ "$(dpkg --print-architecture)" = amd64 ] || { echo "Builder architecture must be amd64." >&2; exit 2; }
+
+# Eggs remasters the complete running OS; reject undersized builders before
+# installing packages or changing the disposable VM.
+CPU_COUNT=$(nproc)
+[ "$CPU_COUNT" -ge 4 ] || {
+  echo "ASTRAL ISO build requires at least 4 vCPUs; found $CPU_COUNT." >&2
+  exit 2
+}
+MEM_KB=$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)
+[ "$MEM_KB" -ge 8000000 ] || {
+  echo "ASTRAL ISO build requires at least 8 GB RAM; found ${MEM_KB:-unknown} kB." >&2
+  exit 2
+}
+FREE_KB=$(df -Pk / | awk 'NR == 2 { print $4 }')
+[ -n "$FREE_KB" ] && [ "$FREE_KB" -ge 60000000 ] || {
+  echo "ASTRAL ISO build requires at least 60 GB free on the builder filesystem." >&2
+  exit 2
+}
 
 export DEBIAN_FRONTEND=noninteractive
 export NEEDRESTART_MODE=a
@@ -94,12 +120,12 @@ printf 'ASTRAL Linux Classic\n' > /etc/issue
 printf 'astral\n' > /etc/hostname
 
 echo "[ASTRAL] Removing build-only files before remastering..."
-rm -rf "$EGGS_TMP"
 rm -rf /var/lib/apt/lists/*
 apt-get clean
 rm -rf /root/.cache /root/.npm /root/.local/share/Trash
 mkdir -p "$OUT_DIR"
-rm -f "$OUT_DIR"/*.iso "$OUT_DIR"/*.sha256
+# Remove only this edition's previous output; preserve unrelated ISO files.
+rm -f "$OUT_DIR/astral-classic-amd64.iso" "$OUT_DIR/astral-classic-amd64.iso.sha256"
 
 echo "[ASTRAL] Creating the Live ISO with Penguins' Eggs on the VM host..."
 cd /
