@@ -2,7 +2,7 @@
 set -eu
 
 if [ "$(id -u)" -ne 0 ]; then
-  echo "Run this installer with sudo." >&2
+  echo "Run this installer as root." >&2
   exit 1
 fi
 
@@ -17,26 +17,19 @@ CAL="$ROOT/installers/calamares"
   exit 1
 }
 
-export DEBIAN_FRONTEND=noninteractive
-apt-get update
-apt-get install -y --no-install-recommends calamares policykit-1
-
 command -v calamares >/dev/null 2>&1 || {
-  echo "Calamares package did not provide the calamares executable." >&2
+  echo "Calamares package is missing; add it to the Live-Build package list." >&2
   exit 1
 }
-command -v eggs >/dev/null 2>&1 || {
-  echo "Penguins' Eggs must be installed before configuring the installer." >&2
+command -v pkexec >/dev/null 2>&1 || {
+  echo "pkexec is missing; add PolicyKit to the Live-Build package list." >&2
   exit 1
 }
 
-# Eggs overlays this directory onto its generated branding/eggs component.
-# Keep componentName: eggs so its generated settings.conf can load the overlay.
-BRANDING_DIR=/etc/penguins-eggs.d/branding/calamares/branding
+BRANDING_DIR=/usr/share/calamares/branding/astral
 install -d "$BRANDING_DIR" /usr/share/applications /usr/local/bin
 cp -R "$CAL/branding/astral/." "$BRANDING_DIR/"
 install -m 0755 "$ROOT/scripts/astral-installer-gui.sh" /usr/local/bin/astral-installer-gui
 install -m 0644 "$CAL/astral-installer.desktop" /usr/share/applications/astral-installer.desktop
 
-echo "ASTRAL Calamares branding overlay and launcher installed."
-echo "Penguins' Eggs will generate the live-media-specific installer configuration at launch."
+echo "ASTRAL Calamares branding and graphical launcher installed."
