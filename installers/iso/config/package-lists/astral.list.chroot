@@ -1,11 +1,15 @@
-# Ubuntu 24.04 packages for the ASTRAL Classic PIXEL live system.
-# Penguins' Eggs supplies the live-image boot/remaster layer; do not add casper/live-boot here.
+# Ubuntu 24.04 Noble packages for ASTRAL Classic Live.
+# The Live-Build host toolchain is installed on the builder, not in this package list.
+casper
+linux-generic
+systemd-sysv
 xserver-xorg
 xinit
 openbox
 tint2
 pcmanfm
 lxterminal
+lxappearance
 lightdm
 lightdm-gtk-greeter
 network-manager
@@ -15,9 +19,14 @@ alsa-utils
 pulseaudio
 paprefs
 python3
+feh
 fonts-dejavu-core
+libcanberra-gtk3-module
 calamares
+calamares-settings-ubuntu-common
+policykit-1
+pkexec
 grub-pc-bin
 grub-efi-amd64-bin
 shim-signed
-policykit-1
+squashfs-tools
