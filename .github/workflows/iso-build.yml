@@ -32,7 +32,7 @@ jobs:
           sh scripts/check-pixel.sh
           sh scripts/check-iso-build.sh
 
-      - name: Build ASTRAL Classic Live ISO with Ubuntu Live-Build
+      - name: Build ASTRAL Classic ISO with Ubuntu livecd-rootfs
         env:
           ASTRAL_OUT_DIR: ${{ github.workspace }}/dist
         run: |
