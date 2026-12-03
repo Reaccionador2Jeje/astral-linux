@@ -25,6 +25,15 @@ command -v pkexec >/dev/null 2>&1 || {
   echo "pkexec is missing; add PolicyKit to the Live-Build package list." >&2
   exit 1
 }
+[ -s /etc/calamares/settings.conf ] || {
+  echo "Ubuntu Calamares settings are missing; install calamares-settings-ubuntu-common." >&2
+  exit 1
+}
+if grep -q '^branding:' /etc/calamares/settings.conf; then
+  sed -i 's/^branding:.*/branding: astral/' /etc/calamares/settings.conf
+else
+  sed -i '1i branding: astral' /etc/calamares/settings.conf
+fi
 
 BRANDING_DIR=/usr/share/calamares/branding/astral
 install -d "$BRANDING_DIR" /usr/share/applications /usr/local/bin
