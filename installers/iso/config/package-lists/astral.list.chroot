@@ -1,7 +1,7 @@
 # Ubuntu 24.04 Noble packages for ASTRAL Classic Live.
 # The Live-Build host toolchain is installed on the builder, not in this package list.
 casper
-linux-generic
+linux-image-generic
 systemd-sysv
 xserver-xorg
 xinit
