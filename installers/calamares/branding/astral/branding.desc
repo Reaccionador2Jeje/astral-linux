@@ -1,7 +1,5 @@
 ---
-# Penguins' Eggs selects the branding component by the directory name "eggs".
-componentName: eggs
-
+componentName: astral
 welcomeStyleCalamares: false
 welcomeExpandingLogo: true
 windowExpanding: normal
