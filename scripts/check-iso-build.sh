@@ -17,6 +17,12 @@ grep -q 'astral-eggs-vm' "$WORKFLOW"
 grep -q '/etc/astral-ephemeral-builder' "$WORKFLOW"
 grep -q 'findmnt -n -o FSTYPE /' "$BUILD"
 grep -q '/etc/astral-ephemeral-builder' "$BUILD"
+grep -q 'requires at least 4 vCPUs' "$BUILD"
+grep -q 'requires at least 8 GB RAM' "$BUILD"
+grep -q 'requires at least 60 GB free' "$BUILD"
+grep -q 'before-isos.txt' "$BUILD"
+grep -q 'comm -13' "$BUILD"
+grep -q 'preserve unrelated ISO files' "$BUILD"
 
 if grep -n -E 'docker (create|run|exec)|runs-on: ubuntu-' "$WORKFLOW"; then
   echo "The active Eggs remaster workflow must not use a container or hosted runner." >&2
